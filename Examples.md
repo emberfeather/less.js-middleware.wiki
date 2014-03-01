@@ -71,8 +71,7 @@ app.use(express.static(tempDir));
 Using a temp directory is useful for read-only file systems, such as a Heroku deployment. By using a temp directory the css files can still be written and served.
 
 ===============
-__The following has not been updated yet for version 0.2.0.
-===============
+*The following has not been updated yet for version 0.2.0.*
 
 ## Importing less
 
