@@ -1,82 +1,78 @@
+The Less middleware is designed to allow for many different types of uses. Herein are some of the more common uses or methods for achieving awesomeness with [Less](http://lesscss.org).
+
 ## Different `src` and `dest`
 
-When using a different `src` and `dest` you can use the `prefix` option to make the directory structure cleaner.
-
-Requests for static assets (like stylesheets) made to the express server use a `pathname` to look up the file. So if the request is for `http://localhost/stylesheets/styles.css` the `pathname` will be `/stylesheets/styles.css`.
-
-The less middleware uses that path to determine where to look for less files. In the original example it looks for the less file at `/public/stylesheets/styles.less` and compiles it to `/public/stylesheets/styles.css`.
-
-If you are using a different `src` and `dest` options it causes for more complex directories structures unless you use the `prefix` option. For example, without the `prefix`, and with a `src` of `/src/less` and a `dest` of `/public` it would look for the less file at `/src/less/stylesheets/styles.less` and compile it to `/public/stylesheets/styles.css`. To make it cleaner you can use the `prefix` option:
+By default, the compiled css files are stored in the same directory as the source files. A `dest` option specifies that the compiled css will be stored in a different directory.
 
 ```js
 var lessMiddleware = require('less-middleware');
 
 var app = express();
-
-app.configure(function () {
-    // Other configuration here...
-
-    app.use(lessMiddleware({
-        dest: __dirname + '/public/stylesheets',
-        src: __dirname + '/src/less',
-        prefix: '/stylesheets',
-        compress: true
-    }));
-
-    app.use(express.static(__dirname + '/public'));
-});
+app.use(lessMiddleware(__dirname + '/source/less', {
+  dest: __dirname + '/public'
+}));
+app.use(express.static(__dirname + '/public'));
 ```
 
-Using the `prefix` it changes the `pathname` from `/stylesheets/styles.css` to `/styles.css`. With that prefix removed from the `pathname` it makes things cleaner. With the `prefix` removed it would look for the less file at `/src/less/styles.less` and compile it to `/public/stylesheets/styles.css`.
+Requests for static assets (like stylesheets) made to the express server use a `pathname` to look up the file. So if the request is for `http://example.com/stylesheets/styles.css` the `pathname` will be `/stylesheets/styles.css`.
 
-A new alternative way to achieve the same thing as using prefix but with greater flexibility is to supply a shared root value. From this shared root, you would specify a URI style path to the appropriate source and destination directories:
+The Less middleware uses that `pathname` to determine where to look for Less files. In the example it looks for the Less file at `/source/less/stylesheets/styles.less` and compiles it to `/public/stylesheets/styles.css` to be served by the static middleware.
+
+Using a different `source` and `dest` options causes for more complex directories structures unless you do some preprocessing on the less path. In our example all the less files would need to be under `/source/less/stylesheets/` when you really just want to have all your Less files in `/source/less`. To make this work you can add a preprocess option for the path:
 
 ```js
-var lessMiddleware = require('less-middleware')
-  , path = require('path')
-  , pubDir = path.join(__dirname, 'public')
-  , app = express();
-  
-app.configure(function() {
-    app.use(lessMiddleware({
-        dest: '/css', // should be the URI to your css directory from the location bar in your browser
-        src: '/less', // or '../less' if the less directory is outside of /public
-        root: pubDir,
-        compress: true
-    }));
-    
-    app.use(express.static(pubDir));
-});
+var lessMiddleware = require('less-middleware');
+
+var app = express();
+app.use(lessMiddleware(__dirname + '/source/less', {
+  dest: __dirname + '/public/stylesheets',
+  preprocess: {
+    path: function(pathname, req) {
+      return pathname.replace('/stylesheets', '');
+    }
+  }
+}));
+app.use(express.static(__dirname + '/public'));
 ```
 
-This will allow any file under the /less directory, including subdirectories, to be compiled into an identical directory structure under /css.
+## Shared Paths for `source` and `dest`
+
+Another way of organizing your Less files is to use a shared path and use separate directories for the Less and CSS files. From this shared root, you would specify a URI style path to the appropriate source and destination sub directories:
+
+```js
+var lessMiddleware = require('less-middleware');
+
+var app = express();
+app.use(lessMiddleware('/less', {
+  dest: '/css',
+  pathRoot: __dirname + '/public'
+}));
+app.use(express.static(__dirname + '/public'));
+```
+
+This will use Less files from the `/public/less` path to be compiled to `/public/css`.
 
 ## Using a temp directory for `dest`
 
-Since less middleware relies on static content to be served by `express.static`, using temp directories just requires that you inform express about where generated files are built:
+Since less middleware relies on static content to be served by `express.static`, using temp directories requires that you inform the static middleware about the location of the generated files:
 
 ```js
-var lessMiddleware = require('less-middleware'),
-    os = require('os');
+var lessMiddleware = require('less-middleware');
 
 var app = express();
-
-app.configure(function () {
-    // Other configuration here...
-
-    var tmpDir = os.tmpDir();
-    app.use(lessMiddleware({
-        src: __dirname + '/public/stylesheets',
-        dest: tmpDir,
-        compress: true
-    }));
-
-    app.use(express.static(__dirname + '/public'));
-    app.use(express.static(tmpDir));
+var tempDir = os.tmpDir();
+app.use(lessMiddleware(__dirname + '/source/less', {
+  dest: tempDir
+}));
+app.use(express.static(tempDir));
 });
 ```
 
 Using a temp directory is useful for read-only file systems, such as a Heroku deployment. By using a temp directory the css files can still be written and served.
+
+===============
+__The following has not been updated yet for version 0.2.0.
+===============
 
 ## Importing less
 
@@ -105,7 +101,7 @@ var less = require('less-middleware'),
     path = require('path');
 
     lessMiddleware({
-        src: path.join(__dirname, 'public'),
+        source: path.join(__dirname, 'public'),
         paths: [path.join(__dirname, 'module', 'less')]
     });
 ```
@@ -158,7 +154,7 @@ app.configure(function(){
   app.use('/img', express['static'](path.join(bootstrapPath, 'img')));
   app.use(app.router);
   app.use(less({
-    src    : path.join(__dirname, 'assets', 'less'),
+    source    : path.join(__dirname, 'assets', 'less'),
     paths  : [path.join(bootstrapPath, 'less')],
     dest   : path.join(__dirname, 'public', 'stylesheets'),
     prefix : '/stylesheets'
@@ -195,7 +191,7 @@ app.configure(function () {
     // Other configuration here...
 
     app.use(lessMiddleware({
-        src: __dirname + '/public',
+        source: __dirname + '/public',
         preprocessor: function(src, req) {
             if (req.param("namespace")) {
                 src = req.param("namespace") + " { " + src + " }";
