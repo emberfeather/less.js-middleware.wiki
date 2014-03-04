@@ -8,10 +8,10 @@ By default, the compiled css files are stored in the same directory as the sourc
 var lessMiddleware = require('less-middleware');
 
 var app = express();
-app.use(lessMiddleware(__dirname + '/source/less', {
-  dest: __dirname + '/public'
+app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
+  dest: path.join(__dirname, 'public')
 }));
-app.use(express.static(__dirname + '/public'));
+app.use(express.static(path.join(__dirname, 'public')));
 ```
 
 Requests for static assets (like stylesheets) made to the express server use a `pathname` to look up the file. So if the request is for `http://example.com/stylesheets/styles.css` the `pathname` will be `/stylesheets/styles.css`.
@@ -24,15 +24,15 @@ Using a different `source` and `dest` options causes for more complex directorie
 var lessMiddleware = require('less-middleware');
 
 var app = express();
-app.use(lessMiddleware(__dirname + '/source/less', {
-  dest: __dirname + '/public/stylesheets',
+app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
+  dest: path.join(__dirname, 'public', 'stylesheets'),
   preprocess: {
     path: function(pathname, req) {
       return pathname.replace('/stylesheets', '');
     }
   }
 }));
-app.use(express.static(__dirname + '/public'));
+app.use(express.static(path.join(__dirname, 'public')));
 ```
 
 ## Shared Paths for `source` and `dest`
@@ -45,9 +45,9 @@ var lessMiddleware = require('less-middleware');
 var app = express();
 app.use(lessMiddleware('/less', {
   dest: '/css',
-  pathRoot: __dirname + '/public'
+  pathRoot: path.join(__dirname, 'public')
 }));
-app.use(express.static(__dirname + '/public'));
+app.use(express.static(path.join(__dirname, 'public')));
 ```
 
 This will use Less files from the `/public/less` path to be compiled to `/public/css`.
@@ -61,25 +61,22 @@ var lessMiddleware = require('less-middleware');
 
 var app = express();
 var tempDir = os.tmpDir();
-app.use(lessMiddleware(__dirname + '/source/less', {
+app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
   dest: tempDir
 }));
 app.use(express.static(tempDir));
-});
 ```
 
 Using a temp directory is useful for read-only file systems, such as a Heroku deployment. By using a temp directory the css files can still be written and served.
 
-===============
-*The following has not been updated yet for version 0.2.0.*
-
 ## Importing less
 
-By default the directory in which the compiled files live in is already set as an import directive:
+By default the directory in which the compiled files lives in is already set as an import directive:
+
+
+### `file1.less`
 
 ```css
-// file1.less
-
 @import 'file2.less';
 
 body {
@@ -87,27 +84,27 @@ body {
 }
 ```
 
-```css
-// file2.less
+### `file2.less`
 
+```css
 @bodyColor: #333333;
 ```
 
 However, you can use the `paths` option if you need to specify other directories in which to search for importable less files.
 
 ```js
-var less = require('less-middleware'),
-    path = require('path');
+var lessMiddleware = require('less-middleware');
 
-    lessMiddleware({
-        source: path.join(__dirname, 'public'),
-        paths: [path.join(__dirname, 'module', 'less')]
-    });
+var app = express();
+app.use(lessMiddleware(path.join(__dirname, 'public'), {}, {
+  paths: [ path.join(__dirname, 'module', 'less') ]
+}));
+app.use(express.static(path.join(__dirname, 'public')));
 ```
 
-```css
-// public/base.css
+### `public/base.less`
 
+```css
 @import 'colors';
 
 body {
@@ -115,28 +112,19 @@ body {
 }
 ```
 
-```css
-// module/less/colors.less
+### `module/less/colors.less`
 
+```css
 @bodyColor: #333333;
 ```
+
+===============
+
+**The following has not been updated yet for version 0.2.0:**
 
 ## Using bootstrap
 
 Here's an example on how to use Twitter's bootstrap within an Express.js set-up:
-
-```js
-// package.json
-{
-  "name": "my-module",
-  // ...
-  "dependencies": {
-    "less-middleware": "*",
-    "bootstrap": "git+https://github.com/twitter/bootstrap.git#v2.2.2",
-    "express": "3.0"
-  }
-}
-```
 
 ```js
 // app.js
@@ -190,17 +178,17 @@ app.configure(function () {
     // Other configuration here...
 
     app.use(lessMiddleware({
-        source: __dirname + '/public',
+        source: path.join(__dirname, 'public'),
         preprocessor: function(src, req) {
             if (req.param("namespace")) {
                 src = req.param("namespace") + " { " + src + " }";
             }
-            
+
             return src;
         },
         compress: true
     }));
 
-    app.use(express.static(__dirname + '/public'));
+    app.use(express.static(path.join(__dirname, 'public')));
 });
 ```
