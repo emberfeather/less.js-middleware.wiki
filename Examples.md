@@ -60,7 +60,7 @@ Since less middleware relies on static content to be served by `express.static`,
 var lessMiddleware = require('less-middleware');
 
 var app = express();
-var tempDir = os.tmpDir();
+var tempDir = path.join(os.tmpDir(), 'css-cache');
 app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
   dest: tempDir
 }));
