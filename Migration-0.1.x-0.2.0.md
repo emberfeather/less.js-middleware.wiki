@@ -40,14 +40,14 @@ More information on the option objects can be found in the [readme][readme].
 The following options have been changed from earlier versions:
 
   * `compress`: Removed from `options`. Can be specified in the `compilerOptions`.
+  * `dumpLineNumbers`: Removed from `options`. Can be specified in the `parserOptions`.
   * `optimization`: Removed from `options`. Can be specified in the `parserOptions`.
   * `paths`: Removed from `options`. Can be specified in the `parserOptions`.
   * `prefix`: Removed in favor of using the `preprocess.path` option. *May make a return depending on how hard it is to implement.*
-  * `yuicompress`: Removed from `options`. Can be specified in the `compilerOptions`.
-  * `sourceMap`: Removed from `options`. Can be specified in the `compilerOptions`.
-  * `dumpLineNumbers`: Removed from `options`. Can be specified in the `parserOptions`.
-  * `relativeUrls`: Removed from `options`. Can be specified in the `parserOptions`.
   * `preprocessor`: Moved to be available at `preprocessor.less`.
+  * `relativeUrls`: Removed from `options`. Can be specified in the `parserOptions`.
+  * `sourceMap`: Removed from `options`. Can be specified in the `compilerOptions`.
+  * `yuicompress`: Removed from `options`. Can be specified in the `compilerOptions`.
 
 ## Removed Options
 
