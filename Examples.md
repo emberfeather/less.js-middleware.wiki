@@ -1,3 +1,5 @@
+# Examples of the Less Middleware
+
 The Less middleware is designed to allow for many different types of uses. Herein are some of the more common uses or methods for achieving awesomeness with [Less](http://lesscss.org).
 
 ## Different `src` and `dest`
