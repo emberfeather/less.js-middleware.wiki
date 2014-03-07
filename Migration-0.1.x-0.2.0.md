@@ -39,13 +39,28 @@ More information on the option objects can be found in the [readme][readme].
 
 The following options have been changed from earlier versions:
 
-  * 
+  * `compress`: Removed from `options`. Can be specified in the `compilerOptions`.
+  * `optimization`: Removed from `options`. Can be specified in the `parserOptions`.
+  * `paths`: Removed from `options`. Can be specified in the `parserOptions`.
+  * `prefix`: Removed in favor of using the `preprocess.path` option. *May make a return depending on how hard it is to implement.*
+  * `yuicompress`: Removed from `options`. Can be specified in the `compilerOptions`.
+  * `sourceMap`: Removed from `options`. Can be specified in the `compilerOptions`.
+  * `dumpLineNumbers`: Removed from `options`. Can be specified in the `parserOptions`.
+  * `relativeUrls`: Removed from `options`. Can be specified in the `parserOptions`.
+  * `preprocessor`: Moved to be available at `preprocessor.less`.
 
 ## Removed Options
 
+While reorganizing, the `treeFunctions` option was removed from the `options`.
+Instead custom tree functions can be added directly to `Less` like so:
+
+```js
+less.tree.functions.custom = function(){...}
+```
+
 ## New Options
 
-To make thing easier to extend a few new options have been added: preprocessing and postprocessing.
+To make thing easier to extend, a few new options have been added: preprocessing and postprocessing.
 Specific [examples][examples] are available on the wiki, but in the following are available:
 
   * `postprocess.css`: Modifies the compiled css output before being stored.
