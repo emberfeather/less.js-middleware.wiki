@@ -196,3 +196,7 @@ app.configure(function () {
     app.use(express.static(path.join(__dirname, 'public')));
 });
 ```
+
+### Extending Less
+
+See the page on [extending Less](https://github.com/emberfeather/less.js-middleware/wiki/Extending-Less) for details on adding behavior to the Less library for use with the Less middleware.
