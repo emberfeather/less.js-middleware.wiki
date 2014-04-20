@@ -124,8 +124,6 @@ body {
 
 ===============
 
-**The following has not been updated yet for version 0.2.0:**
-
 ## Using bootstrap
 
 Here's an example on how to use Twitter's bootstrap within an Express.js set-up:
@@ -135,7 +133,7 @@ Here's an example on how to use Twitter's bootstrap within an Express.js set-up:
 var express  = require('express')
   , path     = require('path')
   , app      = express()
-  , less     = require('less-middleware');
+  , lessMiddleware     = require('less-middleware');
 
 app.configure(function(){
   // ...
@@ -144,12 +142,18 @@ app.configure(function(){
   app.use(express.methodOverride());
   app.use('/img', express['static'](path.join(bootstrapPath, 'img')));
   app.use(app.router);
-  app.use(less({
-    source    : path.join(__dirname, 'assets', 'less'),
-    paths  : [path.join(bootstrapPath, 'less')],
-    dest   : path.join(__dirname, 'public', 'stylesheets'),
-    prefix : '/stylesheets'
-  }));
+  app.use(lessMiddleware(path.join(__dirname,'assets','less'),{
+        dest: path.join(__dirname, 'public'),
+        preprocess: {
+          path: function(pathname, req) {
+            return pathname.replace('/stylesheets', '');
+          }
+        }
+    },
+    {
+      paths: [path.join(bootstrapPath, 'less')],
+    }
+  ));
   app.use(express['static'](path.join(__dirname, 'public')));
   // ...
 });
@@ -170,6 +174,8 @@ app.configure(function(){
   font-family: @monoFontFamily;
 }
 ```
+
+**The following has not been updated yet for version 0.2.0:**
 
 ### Preprocessing
 
