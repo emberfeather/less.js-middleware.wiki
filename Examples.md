@@ -122,48 +122,34 @@ body {
 @bodyColor: #333333;
 ```
 
-===============
-
 ## Using bootstrap
 
 Here's an example on how to use Twitter's bootstrap within an Express.js set-up:
 
 ```js
-// app.js
-var express  = require('express')
-  , path     = require('path')
-  , app      = express()
-  , lessMiddleware     = require('less-middleware');
+lessMiddleware = require('less-middleware');
 
+var app = express();
 app.configure(function(){
-  // ...
   var bootstrapPath = path.join(__dirname, 'node_modules', 'bootstrap');
   app.use(express.bodyParser());
   app.use(express.methodOverride());
-  app.use('/img', express['static'](path.join(bootstrapPath, 'img')));
+  app.use('/img', express.static(path.join(bootstrapPath, 'img')));
   app.use(app.router);
-  app.use(lessMiddleware(path.join(__dirname,'assets','less'),{
-        dest: path.join(__dirname, 'public'),
-        preprocess: {
-          path: function(pathname, req) {
-            return pathname.replace('/stylesheets', '');
-          }
-        }
+  app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
+      dest: path.join(__dirname, 'public')
     },
     {
       paths: [path.join(bootstrapPath, 'less')],
     }
   ));
-  app.use(express['static'](path.join(__dirname, 'public')));
-  // ...
+  app.use(express.static(path.join(__dirname, 'public')));
 });
-
-// ...
 ```
 
-```css
-// assets/less/base.less
+### `assets/less/base.less`
 
+```css
 @import 'bootstrap';
 @import 'responsive';
 
@@ -174,6 +160,8 @@ app.configure(function(){
   font-family: @monoFontFamily;
 }
 ```
+
+===============
 
 **The following has not been updated yet for version 0.2.0:**
 
