@@ -161,36 +161,6 @@ app.configure(function(){
 }
 ```
 
-===============
-
-**The following has not been updated yet for version 0.2.0:**
-
-### Preprocessing
-
-```js
-var lessMiddleware = require('less-middleware');
-
-var app = express();
-
-app.configure(function () {
-    // Other configuration here...
-
-    app.use(lessMiddleware({
-        source: path.join(__dirname, 'public'),
-        preprocessor: function(src, req) {
-            if (req.param("namespace")) {
-                src = req.param("namespace") + " { " + src + " }";
-            }
-
-            return src;
-        },
-        compress: true
-    }));
-
-    app.use(express.static(path.join(__dirname, 'public')));
-});
-```
-
 ### Extending Less
 
 See the page on [extending Less](https://github.com/emberfeather/less.js-middleware/wiki/Extending-Less) for details on adding behavior to the Less library for use with the Less middleware.
