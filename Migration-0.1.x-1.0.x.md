@@ -43,7 +43,6 @@ The following options have been changed from earlier versions:
   * `dumpLineNumbers`: Removed from `options`. Can be specified in the `parserOptions`.
   * `optimization`: Removed from `options`. Can be specified in the `parserOptions`.
   * `paths`: Removed from `options`. Can be specified in the `parserOptions`.
-  * `prefix`: Removed in favor of using the `preprocess.path` option. *May make a return depending on how hard it is to implement.*
   * `preprocessor`: Moved to be available at `preprocessor.less`.
   * `relativeUrls`: Removed from `options`. Can be specified in the `parserOptions`.
   * `sourceMap`: Removed from `options`. Can be specified in the `compilerOptions`.
@@ -51,12 +50,10 @@ The following options have been changed from earlier versions:
 
 ## Removed Options
 
-While reorganizing, the `treeFunctions` option was removed from the `options`.
-Instead custom tree functions can be added directly to `Less` like so:
+While reorganizing, some options have been removed:
 
-```js
-less.tree.functions.custom = function(){...}
-```
+* `prefix`: Removed in favor of using the `preprocess.path` option.
+* `treeFunctions`: Removed, see the [extending less][extending] page for how to add custom tree functions.
 
 ## New Options
 
@@ -67,5 +64,18 @@ Specific [examples][examples] are available on the wiki, but in the following ar
   * `preprocess.less`: Modifies the raw less before being parsed and compiled.
   * `preprocess.path`: Modifies the less pathname before being loaded from the filesystem.
 
+## Converting From `prefix`
+
+Instead of using a `prefix` option you now need to use the `preprocess.path` option:
+
+```js
+preprocess: {
+  path: function(pathname, req) {
+    return pathname.replace(/^\/styles\//, '/');
+  }
+}
+```
+
+[extending]: https://github.com/emberfeather/less.js-middleware/wiki/Extending-Less "Extending Less"
 [examples]: https://github.com/emberfeather/less.js-middleware/wiki/Examples "Examples of using the Less Middleware"
 [readme]: https://github.com/emberfeather/less.js-middleware/blob/rewrite/readme.md "Less Middleware Readme"
