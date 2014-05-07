@@ -1,6 +1,6 @@
-# Migrating from `0.1.x` to `0.2.0`
+# Migrating from `0.1.x` to `1.0.x`
 
-The upgrade to version `0.2.0` involves some changes to the way that the less middleware works.
+The upgrade to version `1.0.x` involves some changes to the way that the less middleware works.
 Unfortunately this includes some changes that need to be made to the way you use the middleware.
 
 ## Changed Middleware Arguments
@@ -15,7 +15,7 @@ lessMiddleware({
 ```
 
 Since the source directory is really a required argument this was a bit of a misnomer.
-So starting in version `0.2.0` the first argument to the middleware is the source directory and is required:
+So starting in version `1.0.x` the first argument to the middleware is the source directory and is required:
 
 ```js
 lessMiddleware(path.join(__dirname, '/public'))
