@@ -54,6 +54,30 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 This will use Less files from the `/public/less` path to be compiled to `/public/css`.
 
+## Modifying the less path
+
+Normally the less path reflects the css path exactly. We have shown how to separate the directories of the less and css but sometimes you just need more control over that separation. This is where the `path` preprocessing is really helpful.
+
+For this example, we want our styles served from the `/public/styles` path but the less files to be stored in `/less`.
+
+Without preprocessing, this would make a request for `example.com/styles/myStyles.css` look for `/less/styles/myStyle.less`. With preprocesssing, a request for `example.com/styles/myStyles.css` will instead look for `/less/myStyle.less`.
+
+```js
+var lessMiddleware = require('less-middleware');
+
+var app = express();
+app.use(lessMiddleware(path.join(__dirname, 'less'), {
+    preprocess: {
+        path: function(pathname, req) {
+            return pathname.replace(/^\/styles\//, '/');
+        }
+    },
+    dest: path.join(__dirname, 'public'),
+    debug: true
+});
+app.use(express.static(path.join(__dirname, 'public')));
+```
+
 ## Using a temp directory for `dest`
 
 Since less middleware relies on static content to be served by `express.static`, using temp directories requires that you inform the static middleware about the location of the generated files:
