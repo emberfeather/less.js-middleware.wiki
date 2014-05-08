@@ -72,8 +72,7 @@ app.use(lessMiddleware(path.join(__dirname, 'less'), {
             return pathname.replace(/^\/styles\//, '/');
         }
     },
-    dest: path.join(__dirname, 'public'),
-    debug: true
+    dest: path.join(__dirname, 'public')
 });
 app.use(express.static(path.join(__dirname, 'public')));
 ```
@@ -124,8 +123,10 @@ However, you can use the `paths` option if you need to specify other directories
 var lessMiddleware = require('less-middleware');
 
 var app = express();
-app.use(lessMiddleware(path.join(__dirname, 'public'), {}, {
-  paths: [ path.join(__dirname, 'module', 'less') ]
+app.use(lessMiddleware(path.join(__dirname, 'public'), {
+  parser: {
+    paths: [ path.join(__dirname, 'module', 'less') ]
+  }
 }));
 app.use(express.static(path.join(__dirname, 'public')));
 ```
@@ -161,12 +162,11 @@ app.configure(function(){
   app.use('/img', express.static(path.join(bootstrapPath, 'img')));
   app.use(app.router);
   app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
-      dest: path.join(__dirname, 'public')
-    },
-    {
+    dest: path.join(__dirname, 'public'),
+    parser: {
       paths: [path.join(bootstrapPath, 'less')],
     }
-  ));
+  }));
   app.use(express.static(path.join(__dirname, 'public')));
 });
 ```
