@@ -27,7 +27,7 @@ var lessMiddleware = require('less-middleware');
 
 var app = express();
 app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
-  dest: path.join(__dirname, 'public', 'stylesheets'),
+  dest: path.join(__dirname, 'public'),
   preprocess: {
     path: function(pathname, req) {
       return pathname.replace('/stylesheets', '');
