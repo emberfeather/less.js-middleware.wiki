@@ -69,7 +69,7 @@ var app = express();
 app.use(lessMiddleware(path.join(__dirname, 'less'), {
     preprocess: {
         path: function(pathname, req) {
-            return pathname.replace(/^\/styles\//, '/');
+            return pathname.replace(/\/styles\//, '/');
         }
     },
     dest: path.join(__dirname, 'public')
