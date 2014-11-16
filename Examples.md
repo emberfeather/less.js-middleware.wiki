@@ -185,6 +185,31 @@ app.configure(function(){
 }
 ```
 
-### Extending Less
+## Adding variables at runtime
+
+If you want to set `@variables` in your LESS that are dependent on your environment or other factors that can only be determined at runtime, use the `preprocess.less` option to prepend a variable string to your source:
+```js
+// this example will set @someColor and @someSize
+var runtimeVars = {
+  someColor : process.env.PRODUCTION ? '#f0f0f0' : '#0f0f0f',
+  someSize : process.env.PRODUCTION ? '12px' : '20em'
+};
+
+app.use(lessMiddleware(__dirname + '/my/path', {
+  preprocess : {
+    less : function(src, req){
+      var varString = '';
+      for (var key in runtimeVars){
+        if (runtimeVars.hasOwnProperty(key)){
+          varString += '@' + key + ':' + runtimeVars[key] + ';';
+        }
+      }
+      return varString + src;
+    }
+  }
+}));
+```
+
+## Extending Less
 
 See the page on [extending Less](https://github.com/emberfeather/less.js-middleware/wiki/Extending-Less) for details on adding behavior to the Less library for use with the Less middleware.
