@@ -124,7 +124,7 @@ var lessMiddleware = require('less-middleware');
 
 var app = express();
 app.use(lessMiddleware(path.join(__dirname, 'public'), {
-  parser: {
+  render: {
     paths: [ path.join(__dirname, 'module', 'less') ]
   }
 }));
@@ -163,7 +163,7 @@ app.configure(function(){
   app.use(app.router);
   app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
     dest: path.join(__dirname, 'public'),
-    parser: {
+    render: {
       paths: [path.join(bootstrapPath, 'less')],
     }
   }));
