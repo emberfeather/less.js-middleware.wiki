@@ -155,20 +155,18 @@ Here's an example on how to use Twitter's bootstrap within an Express.js set-up:
 lessMiddleware = require('less-middleware');
 
 var app = express();
-app.configure(function(){
-  var bootstrapPath = path.join(__dirname, 'node_modules', 'bootstrap');
-  app.use(express.bodyParser());
-  app.use(express.methodOverride());
-  app.use('/img', express.static(path.join(bootstrapPath, 'img')));
-  app.use(app.router);
-  app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
-    dest: path.join(__dirname, 'public'),
-    render: {
-      paths: [path.join(bootstrapPath, 'less')],
-    }
-  }));
-  app.use(express.static(path.join(__dirname, 'public')));
-});
+var bootstrapPath = path.join(__dirname, 'node_modules', 'bootstrap');
+app.use(express.bodyParser());
+app.use(express.methodOverride());
+app.use('/img', express.static(path.join(bootstrapPath, 'img')));
+app.use(app.router);
+app.use(lessMiddleware(path.join(__dirname, 'source', 'less'), {
+  dest: path.join(__dirname, 'public'),
+  render: {
+    paths: [path.join(bootstrapPath, 'less')],
+  }
+}));
+app.use(express.static(path.join(__dirname, 'public')));
 ```
 
 ### `assets/less/base.less`
