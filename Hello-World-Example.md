@@ -1,6 +1,6 @@
 # Hello World with Express.js and Less
 
-See https://github.com/felixrabe/express-less-hello-world for the complete code.
+See https://github.com/felixrabe-attic/felixrabe--express-less-hello-world for the complete code.
 
 
 ## Setup
